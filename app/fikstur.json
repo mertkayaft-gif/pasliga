@@ -1,0 +1,245 @@
+[
+ {
+  "id": 1,
+  "d": "21.12.2026",
+  "s": "20:00",
+  "saha": "Vali Aladdin",
+  "l": "gl",
+  "h": "YÜCE ATTALLİA",
+  "a": "KRİSTAL OTEL FC"
+ },
+ {
+  "id": 2,
+  "d": "21.12.2026",
+  "s": "21:00",
+  "saha": "Vali Aladdin",
+  "l": "genel",
+  "h": "BURUKAN HALI YIKAMA DİNAMO ANTALYA",
+  "a": "BÖRÜ"
+ },
+ {
+  "id": 3,
+  "d": "21.12.2026",
+  "s": "23:00",
+  "saha": "Vali Aladdin",
+  "l": "genel",
+  "h": "VIZIR VIZIR FC",
+  "a": "KAYHAN REZERVE"
+ },
+ {
+  "id": 4,
+  "d": "22.12.2026",
+  "s": "21:00",
+  "saha": "Ersin Korkmaz",
+  "l": "genel",
+  "h": "SONHO FC",
+  "a": "AYIKSPOR"
+ },
+ {
+  "id": 5,
+  "d": "22.12.2026",
+  "s": "22:00",
+  "saha": "Ersin Korkmaz",
+  "l": "genel",
+  "h": "ATU RENT A CAR",
+  "a": "KÜME EVLER"
+ },
+ {
+  "id": 6,
+  "d": "22.12.2026",
+  "s": "23:00",
+  "saha": "Ersin Korkmaz",
+  "l": "karma",
+  "h": "ÇETMİ SPOR",
+  "a": "ANTALYA CİTY"
+ },
+ {
+  "id": 7,
+  "d": "23.12.2026",
+  "s": "20:00",
+  "saha": "Vali Aladdin",
+  "l": "genel",
+  "h": "VALTOR",
+  "a": "WEST EMPİRE REZERV"
+ },
+ {
+  "id": 8,
+  "d": "23.12.2026",
+  "s": "23:00",
+  "saha": "Vali Aladdin",
+  "l": "genel",
+  "h": "MESE FK",
+  "a": "ÖMEROĞLU FK"
+ },
+ {
+  "id": 9,
+  "d": "23.12.2026",
+  "s": "21:00",
+  "saha": "Ersin Korkmaz",
+  "l": "genel",
+  "h": "BEG CITY",
+  "a": "HAZAROĞLU RESTAURANT"
+ },
+ {
+  "id": 10,
+  "d": "23.12.2026",
+  "s": "22:00",
+  "saha": "Ersin Korkmaz",
+  "l": "genel",
+  "h": "GEBREM CITY",
+  "a": "BLACKJACK FC"
+ },
+ {
+  "id": 11,
+  "d": "24.12.2026",
+  "s": "20:00",
+  "saha": "Vali Aladdin",
+  "l": "karma",
+  "h": "EYT SPOR",
+  "a": "ROBİCLO"
+ },
+ {
+  "id": 12,
+  "d": "24.12.2026",
+  "s": "21:00",
+  "saha": "Vali Aladdin",
+  "l": "genel",
+  "h": "KAYHAN REKLAM",
+  "a": "BADIKAN FORZA"
+ },
+ {
+  "id": 13,
+  "d": "24.12.2026",
+  "s": "23:00",
+  "saha": "Vali Aladdin",
+  "l": "genel",
+  "h": "AKREPLER",
+  "a": "RETRO NARGİLE"
+ },
+ {
+  "id": 14,
+  "d": "25.12.2026",
+  "s": "20:00",
+  "saha": "Vali Aladdin",
+  "l": "karma",
+  "h": "USTAM İLETİŞİM",
+  "a": "MURATPAŞA UNİTED"
+ },
+ {
+  "id": 15,
+  "d": "25.12.2026",
+  "s": "21:00",
+  "saha": "Ersin Korkmaz",
+  "l": "genel",
+  "h": "KÜME EVLER",
+  "a": "KEPEZSPOR"
+ },
+ {
+  "id": 16,
+  "d": "25.12.2026",
+  "s": "22:00",
+  "saha": "Ersin Korkmaz",
+  "l": "genel",
+  "h": "PİRANA FC",
+  "a": "ÇOBANOĞLU İNŞAAT"
+ },
+ {
+  "id": 17,
+  "d": "25.12.2026",
+  "s": "23:00",
+  "saha": "Ersin Korkmaz",
+  "l": "genel",
+  "h": "SIFIR YEDİ",
+  "a": "LEON SPOR"
+ },
+ {
+  "id": 18,
+  "d": "25.12.2026",
+  "s": "21:00",
+  "saha": "Ersin Korkmaz 2. Saha",
+  "l": "genel",
+  "h": "ÇİVİ FC",
+  "a": "AVCUOĞLU EMPİRE"
+ },
+ {
+  "id": 19,
+  "d": "25.12.2026",
+  "s": "23:00",
+  "saha": "Ersin Korkmaz 2. Saha",
+  "l": "genel",
+  "h": "AYIKSPOR",
+  "a": "GALAXY 07"
+ },
+ {
+  "id": 20,
+  "d": "26.12.2026",
+  "s": "20:00",
+  "saha": "Vali Aladdin",
+  "l": "karma",
+  "h": "TURBO GENÇLİK",
+  "a": "ANKA FC"
+ },
+ {
+  "id": 21,
+  "d": "26.12.2026",
+  "s": "21:00",
+  "saha": "Vali Aladdin",
+  "l": "karma",
+  "h": "WEST EMPİRE",
+  "a": "ANTALYA CİTY"
+ },
+ {
+  "id": 22,
+  "d": "26.12.2026",
+  "s": "22:00",
+  "saha": "Vali Aladdin",
+  "l": "genel",
+  "h": "BEG CITY",
+  "a": "HİNT DOMUZLARI"
+ },
+ {
+  "id": 23,
+  "d": "26.12.2026",
+  "s": "23:00",
+  "saha": "Vali Aladdin",
+  "l": "genel",
+  "h": "LEON FC",
+  "a": "RETRO NARGİLE"
+ },
+ {
+  "id": 24,
+  "d": "27.12.2026",
+  "s": "20:00",
+  "saha": "Vali Aladdin",
+  "l": "karma",
+  "h": "BLACK PANTHER U20",
+  "a": "YENİGÜN CİTY"
+ },
+ {
+  "id": 25,
+  "d": "27.12.2026",
+  "s": "21:00",
+  "saha": "Vali Aladdin",
+  "l": "genel",
+  "h": "BLACK PANTHER",
+  "a": "KRİSTAL OTEL FC"
+ },
+ {
+  "id": 26,
+  "d": "27.12.2026",
+  "s": "22:00",
+  "saha": "Vali Aladdin",
+  "l": "karma",
+  "h": "VALENTİNO",
+  "a": "KUZEYYAKA FC"
+ },
+ {
+  "id": 27,
+  "d": "27.12.2026",
+  "s": "23:00",
+  "saha": "Vali Aladdin",
+  "l": "karma",
+  "h": "BLOOD SUCCERS",
+  "a": "GOLAZO FC"
+ }
+]
