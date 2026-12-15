@@ -1,0 +1,8 @@
+[
+ {"id": 1, "d": "14.12.2026", "l": "gl", "h": "YÜCE ATTALLİA", "a": "KRİSTAL OTEL FC", "hs": 3, "as": 4,
+  "hg": [["HÜSEYİN", 2], ["ZEKERİYA", 1]], "ag": [["ÇINAR", 1], ["MUSTAFA", 2], ["NAZIM", 1]]},
+ {"id": 2, "d": "14.12.2026", "l": "genel", "h": "BURUKAN HALI YIKAMA DİNAMO ANTALYA", "a": "BÖRÜ", "hs": 2, "as": 1,
+  "hg": [["SEDAT", 2]], "ag": [["TUNA", 1]]},
+ {"id": 3, "d": "14.12.2026", "l": "genel", "h": "VIZIR VIZIR FC", "a": "KAYHAN REKLAM", "hs": 3, "as": 4,
+  "hg": [["TUNAHAN", 1], ["AHMET", 1], ["ALİHAN", 1]], "ag": [["HASAN", 1], ["ÖMÜR", 1], ["ŞÜKRÜ", 2]]}
+]
