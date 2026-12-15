@@ -71,6 +71,26 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 20px}
 
 <style>
 /* puan tablosu */
+.tr{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
+.tr:last-child{border-bottom:0}.tr:active{background:var(--pale)}
+.tb{flex:1;display:flex;flex-direction:column;gap:5px}
+.tn{font-weight:700;font-size:14.5px;line-height:1.25}
+.stg{align-self:flex-start;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+.stg.ALTIN{background:linear-gradient(135deg,#f7dc6f,#c99a1b);color:#4a3500}
+.stg.GÜMÜŞ{background:linear-gradient(135deg,#eef1f4,#9aa6b2);color:#2d3640}
+.nums{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.nums i{font-style:normal;font-weight:600;font-size:11px;color:var(--mut);margin-right:3px}
+.pt{font-family:Montserrat;font-weight:900;font-size:24px;color:var(--dk);text-align:center;min-width:48px;line-height:1;background:color-mix(in srgb,var(--lt) 25%,transparent);border-radius:12px;padding:8px 4px 6px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:5px}.av{font-size:12.5px;font-variant-numeric:tabular-nums}.av i{font-style:normal;font-size:10.5px;color:var(--mut);font-weight:600}
+.pt small{display:block;font:600 10px Inter,sans-serif;color:var(--mut);margin-top:3px}
+:root[data-theme=dark] .pt{color:var(--lt)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pt{color:var(--lt)}}
+.grp{font-family:Montserrat;font-weight:800;font-size:12.5px;letter-spacing:.3px;margin:16px 4px 8px;display:flex;align-items:center;gap:8px}
+.grp::before{content:"";width:14px;height:14px;border-radius:50%}
+.grp.ALTIN{color:#9a7310}.grp.ALTIN::before{background:linear-gradient(135deg,#f7dc6f,#c99a1b)}
+.grp.GÜMÜŞ{color:#66727e}.grp.GÜMÜŞ::before{background:linear-gradient(135deg,#eef1f4,#9aa6b2)}
+.grp.none{color:var(--mut)}.grp.none::before{background:var(--line)}
+
 table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .st th{background:var(--gr);color:#fff;font-size:11.5px;font-weight:700;padding:9px 2px;text-align:center}
 .st th:nth-child(2){text-align:left;padding-left:6px}
@@ -202,23 +222,25 @@ function setLeague(id){
 }
 
 /* ---------- ekranlar ---------- */
+function teamCard(s, i){
+  const rk = s.r <= 2 ? 'rk t1' : s.r <= 4 ? 'rk t2' : 'rk';
+  return `<button class="tr" data-go="takim-${lg}-${i}">
+    <span class="${rk}">${s.r}</span>
+    <span class="tb"><span class="tn">${esc(s.t)}</span>${s.stage ? `<span class="stg ${esc(s.cup)}">${esc(s.stage)}</span>` : ''}
+      <span class="nums"><span><i>O</i>${s.o}</span><span><i>G</i>${s.g}</span><span><i>B</i>${s.b}</span><span><i>M</i>${s.m}</span><span><i>Gol</i>${s.ag}:${s.yg}</span></span></span>
+    <span class="pc"><span class="pt">${s.p}<small>puan</small></span><span class="av"><i>AV</i> ${avg(s.av)}</span></span></button>`;
+}
 function vPuan(){
   const st = L().standings;
-  const cups = st.some(s => s.cup);
-  const rows = st.map((s, i) => {
-    const cut = cups && st[i+1] && s.cup && st[i+1].cup !== s.cup ? ' cut' : '';
-    const rk = s.r <= 2 ? 'rk t1' : s.r <= 4 ? 'rk t2' : 'rk';
-    return `<tr class="${cut}" data-go="takim-${lg}-${i}"><td><span class="${rk}">${s.r}</span></td>
-      <td class="tm">${esc(s.t)}${s.cup ? `<small>${chip(s)}</small>` : ''}</td>
-      <td>${s.o}</td><td>${s.g}</td><td>${s.b}</td><td>${s.m}</td><td>${avg(s.av)}</td><td class="p">${s.p}</td></tr>`;
-  }).join('');
+  const groups = [];
+  st.forEach((s, i) => {
+    const g = s.cup === 'ALTIN' ? 'ALTIN KUPA · 1-12' : s.cup === 'GÜMÜŞ' ? 'GÜMÜŞ KUPA · 13-24' : st.some(x => x.cup) ? 'DİĞER TAKIMLAR' : '';
+    if (!groups.length || groups.at(-1).name !== g) groups.push({name: g, cup: s.cup, rows: []});
+    groups.at(-1).rows.push(teamCard(s, i));
+  });
   return `<div class="sec-t"><h2>Puan Durumu</h2><span>${st.length} takım</span></div>
-  <div class="card">
-    ${cups ? `<div class="legend"><span class="chip ALTIN">ALTIN KUPA · 1-12</span><span class="chip GÜMÜŞ">GÜMÜŞ KUPA · 13-24</span></div>` : ''}
-    <table class="st"><colgroup><col style="width:34px"><col><col style="width:26px"><col style="width:26px"><col style="width:26px"><col style="width:26px"><col style="width:36px"><col style="width:38px"></colgroup>
-    <thead><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="cols-note">O: oynadığı maç · G: galibiyet · B: beraberlik · M: mağlubiyet · AV: averaj · P: puan. Takıma dokununca detayı açılır.</div>
-  </div>`;
+  ${groups.map(g => `${g.name ? `<div class="grp ${esc(g.cup || 'none')}">${esc(g.name)}</div>` : ''}<div class="card">${g.rows.join('')}</div>`).join('')}
+  <div class="cols-note">O: oynadığı maç · G: galibiyet · B: beraberlik · M: mağlubiyet · Gol: attığı:yediği · AV: averaj</div>`;
 }
 
 function scorerRows(list, inTeam){
