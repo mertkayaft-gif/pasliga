@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pasliga Yönetim</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b5c02">
+<link rel="icon" href="../app/logo.png">
+<link rel="apple-touch-icon" href="../app/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef8ea;--card:#fff;--ink:#10220f;--mut:#5b6f58;--line:#dcebd6;--dk:#0b5c02;--gr:#12a806;--lt:#7fe06a;--pale:#dff3d6;--neg:#c0504d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lt);outline-offset:2px}
+header{background:linear-gradient(160deg,var(--dk),#0e7a03 70%,var(--gr));color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px}
+header img{width:44px}
+header h1{font-size:19px;font-weight:900}
+header h1 span{color:var(--lt)}
+header small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+header .who{margin-left:auto;text-align:right;font-size:12px;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:14px 12px 24px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 1px 0 var(--line),0 6px 20px -12px rgba(11,92,2,.35);overflow:hidden}
+.pad{padding:14px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 4px 10px}
+.sec h2{font-size:20px;color:var(--dk)}
+.mday{font-size:12.5px;font-weight:700;color:var(--mut);margin:14px 6px 6px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font-size:16px;min-height:46px}
+input:focus,select:focus,textarea:focus{border-color:var(--gr);outline:0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{border:0;border-radius:12px;min-height:46px;padding:10px 16px;font-weight:700;background:var(--gr);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.full{width:100%;margin-top:16px}
+.btn.ghost{background:var(--pale);color:var(--dk)}
+.btn.danger{background:#fbe4e3;color:var(--neg)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:13.5px}
+.btn:disabled{opacity:.5}
+.item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;min-height:54px}
+.item:last-child{border-bottom:0}
+.item .t{flex:1;font-weight:600;line-height:1.3}
+.item .t small{display:block;color:var(--mut);font-weight:500;font-size:12.5px;margin-top:2px}
+.item .n{font-family:Montserrat;font-weight:900;font-size:18px;color:var(--dk)}
+.chev{color:var(--mut);font-size:20px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.step{display:flex;align-items:center;gap:6px;justify-content:center}
+.step button{width:44px;height:44px;border-radius:12px;border:0;background:var(--pale);color:var(--dk);font-size:22px;font-weight:800}
+.step output{font-family:Montserrat;font-weight:900;font-size:30px;min-width:40px;text-align:center}
+.tm{font-weight:700;text-align:center;font-size:14px;line-height:1.25}
+.gl{margin-top:8px}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 96px 40px;gap:6px;margin-top:6px;align-items:center}
+.grow .x{border:0;background:none;color:var(--neg);font-size:22px;height:44px}
+.mini{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;height:46px;overflow:hidden;background:#fff}
+.mini button{width:32px;height:100%;border:0;background:var(--pale);color:var(--dk);font-weight:800;font-size:18px}
+.mini span{flex:1;text-align:center;font-weight:800}
+.sum{font-size:12.5px;margin-top:6px;color:var(--mut)}
+.sum.bad{color:var(--neg);font-weight:700}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;border:0;border-radius:12px;min-height:44px;font-weight:700;background:var(--card);color:var(--mut);box-shadow:0 1px 0 var(--line)}
+.seg button[aria-pressed=true]{background:var(--dk);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;min-height:38px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:600}
+nav a b{font-size:20px;line-height:1}
+nav a[aria-current=page]{color:var(--gr)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{font-size:18px;margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#10220f;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:30;max-width:92vw;display:none}
+.toast.on{display:block}
+.toast.err{background:var(--neg)}
+.busy{position:fixed;inset:0;background:rgba(238,248,234,.6);display:none;z-index:40;align-items:center;justify-content:center;font-weight:700;color:var(--dk)}
+.busy.on{display:flex}
+.empty{padding:26px 16px;text-align:center;color:var(--mut)}
+.login{max-width:440px;margin:24px auto}
+.login ol{padding-left:20px;margin:8px 0 0;font-size:14px}
+.login li{margin:6px 0}
+a{color:var(--gr);font-weight:700}
+.tag{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--pale);color:var(--dk);margin-left:4px;vertical-align:1px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="../app/logo.png" alt="">
+  <div><h1>PASLİGA <span>YÖNETİM</span></h1><small id="upd">Yükleniyor…</small></div>
+  <div class="who" id="who"></div>
+</header>
+<main id="app"></main>
+<nav id="nav" hidden>
+  <a href="#sonuc" data-t="sonuc"><b>⚽</b>Sonuç Gir</a>
+  <a href="#fikstur" data-t="fikstur"><b>📅</b>Fikstür</a>
+  <a href="#puan" data-t="puan"><b>🏆</b>Puan</a>
+  <a href="#kadro" data-t="kadro"><b>👥</b>Takım/Oyuncu</a>
+  <a href="#gecmis" data-t="gecmis"><b>🕘</b>Geçmiş</a>
+</nav>
+<div class="sheet" id="sheet"><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+<div class="busy" id="busy">Kaydediliyor…</div>
+
+<script>
+{
+const OWNER = 'mertkayaft-gif', REPO = 'pasliga', PATH = 'app/data.json', API = 'https://api.github.com';
+const SAHALAR = ['Vali Aladdin', 'Ersin Korkmaz', 'Ersin Korkmaz 2. Saha'];
+const STAGES = ['YARI FİNAL','YARI FİNAL','ÇEYREK FİNAL','ÇEYREK FİNAL','1.TUR','1.TUR','2.TUR','2.TUR','3.TUR','3.TUR','4.TUR','4.TUR'];
+const LG = {genel: 'Ana Lig', gl: 'Gençlik Ligi'};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const up = s => String(s || '').trim().replace(/\s+/g, ' ').toLocaleUpperCase('tr');
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let TOKEN = store.get('pl-admin-token') || '', USER = null, D = null;
+const app = $('#app');
+
+/* ---------- GitHub ---------- */
+async function gh(path, opt = {}){
+  const r = await fetch(API + path, {...opt, headers: {'Authorization': 'Bearer ' + TOKEN, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.headers || {})}});
+  if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; try { e.body = await r.json(); } catch (_) {} throw e; }
+  return r.status === 204 ? null : r.json();
+}
+const b64dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
+function b64enc(str){ const u = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+async function fetchData(){
+  const f = await gh(`/repos/${OWNER}/${REPO}/contents/${PATH}?ref=main&t=${Date.now()}`);
+  return {data: JSON.parse(b64dec(f.content)), sha: f.sha};
+}
+const nowStr = () => { const t = new Date(), p = n => String(n).padStart(2, '0'); return `${p(t.getDate())}.${p(t.getMonth()+1)}.${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}`; };
+// Her değişiklik en güncel veriye uygulanır; aynı anda başka kayıt geldiyse yeniden denenir.
+async function save(op, msg){
+  $('#busy').classList.add('on');
+  try {
+    for (let i = 0; i < 4; i++) {
+      const {data, sha} = await fetchData();
+      const res = op(data);
+      if (res === false) return false;
+      data.updated = nowStr();
+      try {
+        await gh(`/repos/${OWNER}/${REPO}/contents/${PATH}`, {method: 'PUT', body: JSON.stringify({message: msg + (USER ? ` (${USER.name || USER.login})` : ''), content: b64enc(JSON.stringify(data)), sha, branch: 'main'})});
+        D = data; toast('Kaydedildi. Uygulamada birkaç dakika içinde görünür.'); return true;
+      } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; await new Promise(r => setTimeout(r, 800)); }
+    }
+    throw new Error('Çakışma çözülemedi');
+  } catch (e) { toast('Kaydedilemedi: ' + (e.body?.message || e.message), true); return false; }
+  finally { $('#busy').classList.remove('on'); }
+}
+
+/* ---------- lig mantığı ---------- */
+const inLg = (d, t, l) => d.leagues[l].standings.some(s => s.t === t);
+const leaguesOf = (d, t) => Object.keys(d.leagues).filter(l => inLg(d, t, l));
+function matchLeague(d, h, a){
+  const lh = leaguesOf(d, h), la = leaguesOf(d, a), both = lh.filter(l => la.includes(l));
+  if (both.length === 1) return both[0];
+  if (both.length === 2) return 'genel';
+  return 'karma';
+}
+function teamLeague(d, t, ml){ return ml !== 'karma' && inLg(d, t, ml) ? ml : leaguesOf(d, t)[0]; }
+function resort(d, l){
+  const st = d.leagues[l].standings;
+  st.forEach((s, i) => s._i = i);
+  st.sort((a, b) => b.p - a.p || b.av - a.av || b.ag - a.ag || a._i - b._i);
+  st.forEach((s, i) => { delete s._i; s.r = i + 1;
+    if (l === 'genel') { s.cup = i < 12 ? 'ALTIN' : i < 24 ? 'GÜMÜŞ' : ''; s.stage = i < 24 ? STAGES[i % 12] : ''; } });
+  d.leagues[l].scorers.forEach((x, i) => x._i = i);
+  d.leagues[l].scorers.sort((a, b) => b.g - a.g || a._i - b._i).forEach(x => delete x._i);
+}
+// sign: +1 maçı tabloya işler, -1 geri alır
+function applyMatch(d, m, sign){
+  if (m.tablo === false) return;   // tabloya önceden (Excel'den) işlenmiş eski maç
+  const touched = new Set();
+  for (const [t, gf, ga, goals] of [[m.h, m.hs, m.as, m.hg], [m.a, m.as, m.hs, m.ag]]) {
+    const l = teamLeague(d, t, m.l); if (!l) continue; touched.add(l);
+    const s = d.leagues[l].standings.find(x => x.t === t);
+    s.o += sign; s.ag += sign * gf; s.yg += sign * ga;
+    if (gf > ga) { s.g += sign; s.p += 3 * sign; } else if (gf === ga) { s.b += sign; s.p += sign; } else s.m += sign;
+    s.av = s.ag - s.yg;
+    const sc = d.leagues[l].scorers;
+    for (const [n, c] of goals || []) {
+      let x = sc.find(y => y.n === n && y.t === t);
+      if (!x) { if (sign < 0) continue; x = {n, t, g: 0}; sc.push(x); }
+      x.g += sign * c;
+      if (x.g <= 0) sc.splice(sc.indexOf(x), 1);
+    }
+  }
+  touched.forEach(l => resort(d, l));
+}
+const nextId = arr => arr.reduce((m, x) => Math.max(m, +x.id || 0), 0) + 1;
+const allTeams = d => Object.keys(d.leagues).flatMap(l => d.leagues[l].standings.map(s => ({t: s.t, l})));
+const dKey = s => s.split('.').reverse().join('');
+const toISO = s => s ? s.split('.').reverse().join('-') : '';
+const fromISO = s => s ? s.split('-').reverse().join('.') : '';
+const todayISO = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`; };
+const dayName = d => { const [g, a, y] = d.split('.').map(Number); return new Date(y, a-1, g).toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'}); };
+const playedFx = (d, f) => d.matches.some(m => m.fx === f.id || (m.d === f.d && ((m.h === f.h && m.a === f.a) || (m.h === f.a && m.a === f.h))));
+
+/* ---------- arayüz yardımcıları ---------- */
+let tt; function toast(t, err){ const e = $('#toast'); e.textContent = t; e.className = 'toast on' + (err ? ' err' : ''); clearTimeout(tt); tt = setTimeout(() => e.className = 'toast', 3500); }
+function sheet(html){ $('#sheetBody').innerHTML = html; $('#sheet').classList.add('on'); }
+function closeSheet(){ $('#sheet').classList.remove('on'); $('#sheetBody').innerHTML = ''; }
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+function teamSelect(id, val, ph = 'Takım seç'){
+  return `<select id="${id}"><option value="">${ph}</option>${Object.keys(D.leagues).map(l => `<optgroup label="${LG[l]}">${D.leagues[l].standings.map(s => s.t).sort((a,b) => a.localeCompare(b,'tr')).map(t => `<option ${t === val ? 'selected' : ''}>${esc(t)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+}
+function sahaField(id, val){
+  const other = val && !SAHALAR.includes(val);
+  return `<select id="${id}">${SAHALAR.map(s => `<option ${s === val ? 'selected' : ''}>${s}</option>`).join('')}<option value="" ${!val ? 'selected' : ''}>Saha yok</option>${other ? `<option selected>${esc(val)}</option>` : ''}</select>`;
+}
+function playersOf(t){ return [...new Set(Object.keys(D.leagues).flatMap(l => D.leagues[l].scorers.filter(x => x.t === t).map(x => x.n)))].sort((a,b) => a.localeCompare(b,'tr')); }
+
+/* ---------- giriş ---------- */
+function vLogin(err){
+  $('#nav').hidden = true; $('#who').textContent = ''; $('#upd').textContent = 'Giriş';
+  app.innerHTML = `<div class="login card pad">
+    <h2 style="color:var(--dk);font-size:20px">Yönetici girişi</h2>
+    <p class="note" style="margin-top:6px">Değişiklikler GitHub'daki uygulama verisine senin hesabınla kaydedilir. Bunun için bir kerelik bir GitHub anahtarı (token) gerekiyor.</p>
+    <ol>
+      <li>GitHub'a gir. Yardımcıysan önce <b>pasliga</b> deposuna davet edilmiş ve daveti kabul etmiş olmalısın.</li>
+      <li><a href="https://github.com/settings/tokens/new?scopes=public_repo&description=Pasliga%20Yonetim" target="_blank" rel="noopener">Bu linkten anahtar oluştur</a>. "Expiration" için <b>No expiration</b> ya da 1 yıl seç, en alttaki <b>Generate token</b>'a bas.</li>
+      <li>Çıkan <b>ghp_…</b> ile başlayan anahtarı kopyalayıp aşağıya yapıştır.</li>
+    </ol>
+    <label for="tok">GitHub anahtarı</label>
+    <input id="tok" type="password" autocomplete="off" placeholder="ghp_…">
+    ${err ? `<p class="sum bad">${esc(err)}</p>` : ''}
+    <button class="btn full" id="loginBtn">Giriş yap</button>
+    <p class="note">Anahtar sadece bu telefonda saklanır. Telefonu kaybedersen GitHub'da Settings → Developer settings → Tokens bölümünden silebilirsin.</p>
+  </div>`;
+  $('#loginBtn').onclick = async () => { TOKEN = $('#tok').value.trim(); if (!TOKEN) return; await start(true); };
+}
+async function start(fresh){
+  if (!TOKEN) return vLogin();
+  app.innerHTML = '<div class="empty">Bağlanıyor…</div>';
+  try {
+    USER = await gh('/user');
+    const repo = await gh(`/repos/${OWNER}/${REPO}`);
+    if (!repo.permissions?.push) { TOKEN = ''; store.del('pl-admin-token'); return vLogin(`${USER.login} hesabının bu depoya yazma izni yok. Depo sahibinden davet iste.`); }
+    store.set('pl-admin-token', TOKEN);
+    D = (await fetchData()).data;
+  } catch (e) {
+    if (e.status === 401) { TOKEN = ''; store.del('pl-admin-token'); return vLogin('Anahtar geçersiz ya da süresi dolmuş.'); }
+    app.innerHTML = `<div class="card empty"><b>Bağlantı kurulamadı</b><br>${esc(e.message)}<br><button class="btn full" onclick="location.reload()">Tekrar dene</button></div>`; return;
+  }
+  $('#who').innerHTML = `${esc(USER.name || USER.login)}<br><a href="#" id="logout" style="color:#d5f5cc">Çıkış</a>`;
+  $('#logout').onclick = e => { e.preventDefault(); store.del('pl-admin-token'); TOKEN = ''; vLogin(); };
+  $('#nav').hidden = false;
+  if (fresh && !location.hash) location.hash = 'sonuc';
+  render();
+}
+
+/* ---------- SONUÇ ---------- */
+let form = null;
+function newForm(f){
+  return f ? {fx: f.id, d: f.d, s: f.s || '', saha: f.saha || '', h: f.h, a: f.a, hs: 0, as: 0, hg: [], ag: []}
+           : {d: fromISO(todayISO()), s: '', saha: '', h: '', a: '', hs: 0, as: 0, hg: [], ag: []};
+}
+function vSonuc(){
+  const fx = D.fixtures.filter(f => !playedFx(D, f) && dKey(f.d) <= dKey(fromISO(todayISO()))).sort((a,b) => (dKey(b.d)+b.s).localeCompare(dKey(a.d)+a.s));
+  const recent = [...D.matches].sort((a,b) => dKey(b.d).localeCompare(dKey(a.d)) || b.id - a.id).slice(0, 30);
+  return `<div class="sec"><h2>Sonuç gir</h2><button class="btn sm" data-a="newResult">+ Fikstür dışı maç</button></div>
+  ${fx.length ? `<div class="mday">Sonucu bekleyen maçlar</div><div class="card">${fx.map(f => `<button class="item" data-a="resultFor" data-id="${f.id}"><span class="t">${esc(f.h)} – ${esc(f.a)}<small>${esc(dayName(f.d))} · ${esc(f.s || '')} ${esc(f.saha || '')}</small></span><span class="chev">›</span></button>`).join('')}</div>`
+    : '<div class="card empty">Bugüne kadar sonucu girilmemiş fikstür maçı yok.</div>'}
+  <div class="mday" style="margin-top:20px">Girilmiş sonuçlar (düzeltmek için dokun)</div>
+  <div class="card">${recent.map(m => `<button class="item" data-a="editResult" data-id="${m.id}"><span class="t">${esc(m.h)} <b>${m.hs}-${m.as}</b> ${esc(m.a)}<small>${esc(m.d)}${m.l === 'karma' ? ' · ligler arası' : ''}</small></span><span class="chev">›</span></button>`).join('') || '<div class="empty">Henüz sonuç yok.</div>'}</div>`;
+}
+function goalRows(side){
+  const team = form[side === 'hg' ? 'h' : 'a'], list = form[side];
+  const total = list.reduce((s, [, c]) => s + (+c || 0), 0), need = side === 'hg' ? form.hs : form.as;
+  return `<datalist id="dl-${side}">${playersOf(team).map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+  ${list.map(([n, c], i) => `<div class="grow"><input list="dl-${side}" data-g="${side}" data-i="${i}" value="${esc(n)}" placeholder="Oyuncu adı" autocomplete="off">
+    <div class="mini"><button type="button" data-a="gminus" data-s="${side}" data-i="${i}">−</button><span>${c}</span><button type="button" data-a="gplus" data-s="${side}" data-i="${i}">+</button></div>
+    <button type="button" class="x" data-a="gdel" data-s="${side}" data-i="${i}" aria-label="Sil">×</button></div>`).join('')}
+  <button type="button" class="btn ghost sm" style="margin-top:8px" data-a="gadd" data-s="${side}">+ Golcü ekle</button>
+  <div class="sum ${total !== need ? 'bad' : ''}">Golcü toplamı ${total} / skor ${need}${total !== need ? ' – tutmuyor' : ' ✓'}</div>`;
+}
+function resultSheet(){
+  const f = form, edit = f.id != null;
+  sheet(`<h3>${edit ? 'Sonucu düzelt' : 'Maç sonucu'}</h3>
+  ${f.fx ? `<p class="note" style="margin-top:0">${esc(dayName(f.d))} ${esc(f.s)} · ${esc(f.saha)}</p>` : ''}
+  <div class="row2"><div><label>Tarih</label><input type="date" id="rD" value="${toISO(f.d)}"></div><div><label>Saat</label><input type="time" id="rS" value="${esc(f.s)}"></div></div>
+  <label>Saha</label>${sahaField('rSaha', f.saha)}
+  <div class="row2"><div><label>Ev sahibi</label>${teamSelect('rH', f.h)}</div><div><label>Deplasman</label>${teamSelect('rA', f.a)}</div></div>
+  <label>Skor</label>
+  <div class="score"><div class="tm">${esc(f.h || 'Ev sahibi')}</div><span></span><div class="tm">${esc(f.a || 'Deplasman')}</div>
+    <div class="step"><button type="button" data-a="sminus" data-s="hs">−</button><output>${f.hs}</output><button type="button" data-a="splus" data-s="hs">+</button></div><b>-</b>
+    <div class="step"><button type="button" data-a="sminus" data-s="as">−</button><output>${f.as}</output><button type="button" data-a="splus" data-s="as">+</button></div></div>
+  ${f.h ? `<label>${esc(f.h)} golcüleri</label>${goalRows('hg')}` : ''}
+  ${f.a ? `<label>${esc(f.a)} golcüleri</label>${goalRows('ag')}` : ''}
+  <p class="note">Kaydedince iki takımın puan durumu ve gol krallığı kendiliğinden güncellenir.${f.h && f.a && matchLeague(D, f.h, f.a) === 'karma' ? ' <b>Ligler arası maç:</b> her takımın sonucu kendi liginin tablosuna yazılır.' : ''}</p>
+  <button class="btn full" data-a="saveResult">${edit ? 'Düzeltmeyi kaydet' : 'Sonucu kaydet'}</button>
+  ${edit ? '<button class="btn danger full" data-a="delResult">Bu sonucu sil (tablodan geri alınır)</button>' : ''}
+  <button class="btn ghost full" data-a="close">Vazgeç</button>`);
+}
+function readForm(){
+  if (!$('#rD')) return;
+  form.d = fromISO($('#rD').value); form.s = $('#rS').value; form.saha = $('#rSaha').value;
+  const h = $('#rH').value, a = $('#rA').value;
+  if (h !== form.h) { form.h = h; form.hg = []; } if (a !== form.a) { form.a = a; form.ag = []; }
+  document.querySelectorAll('[data-g]').forEach(i => { form[i.dataset.g][+i.dataset.i][0] = up(i.value); });
+}
+
+/* ---------- FİKSTÜR ---------- */
+function vFikstur(){
+  const list = D.fixtures.filter(f => !playedFx(D, f)).sort((a,b) => (dKey(a.d)+a.s).localeCompare(dKey(b.d)+b.s));
+  let out = '', day = null, buf = '';
+  const flush = () => { if (buf) out += `<div class="card">${buf}</div>`; buf = ''; };
+  list.forEach(f => { if (f.d !== day) { flush(); day = f.d; out += `<div class="mday">${esc(dayName(f.d))}</div>`; }
+    buf += `<button class="item" data-a="editFx" data-id="${f.id}"><span class="t">${esc(f.h)} – ${esc(f.a)}<small>${esc(f.s || '')} · ${esc(f.saha || '')}${f.l === 'karma' ? ' · ligler arası' : ''}</small></span><span class="chev">›</span></button>`; });
+  flush();
+  return `<div class="sec"><h2>Fikstür</h2><button class="btn sm" data-a="newFx">+ Maç ekle</button></div>
+    ${out || '<div class="card empty">Oynanmamış fikstür maçı yok.</div>'}
+    <p class="note">Sonucu girilen maç fikstürden kendiliğinden kalkar.</p>`;
+}
+function fxSheet(f){
+  const e = f || {d: fromISO(todayISO()), s: '21:00', saha: SAHALAR[0], h: '', a: ''};
+  sheet(`<h3>${f ? 'Fikstür maçını düzenle' : 'Fikstüre maç ekle'}</h3>
+  <div class="row2"><div><label>Tarih</label><input type="date" id="fD" value="${toISO(e.d)}"></div><div><label>Saat</label><input type="time" id="fS" value="${esc(e.s)}"></div></div>
+  <label>Saha</label>${sahaField('fSaha', e.saha)}
+  <label>Ev sahibi</label>${teamSelect('fH', e.h)}
+  <label>Deplasman</label>${teamSelect('fA', e.a)}
+  <button class="btn full" data-a="saveFx" data-id="${f ? f.id : ''}">Kaydet</button>
+  ${f ? `<button class="btn danger full" data-a="delFx" data-id="${f.id}">Maçı fikstürden sil</button>` : ''}
+  <button class="btn ghost full" data-a="close">Vazgeç</button>`);
+}
+
+/* ---------- PUAN ---------- */
+let plg = 'genel';
+function vPuan(){
+  const st = D.leagues[plg].standings;
+  return `<div class="seg">${Object.keys(LG).map(l => `<button data-a="plg" data-l="${l}" aria-pressed="${l === plg}">${LG[l]}</button>`).join('')}</div>
+  <div class="sec"><h2>Puan durumu</h2><span class="note" style="margin:0">Düzeltmek için dokun</span></div>
+  <div class="card">${st.map((s, i) => `<button class="item" data-a="editTeam" data-l="${plg}" data-i="${i}"><span style="width:26px;font-weight:800;color:var(--mut)">${s.r}</span>
+    <span class="t">${esc(s.t)}${s.cup ? `<span class="tag">${esc(s.cup)}</span>` : ''}<small>O ${s.o} · G ${s.g} · B ${s.b} · M ${s.m} · ${s.ag}:${s.yg} · AV ${s.av}</small></span><span class="n">${s.p}</span></button>`).join('')}</div>`;
+}
+function teamSheet(l, i){
+  const s = D.leagues[l].standings[i];
+  const f = (k, lab) => `<div><label>${lab}</label><input type="number" inputmode="numeric" id="t_${k}" value="${s[k]}"></div>`;
+  sheet(`<h3>${esc(s.t)}</h3><p class="note" style="margin-top:0">${LG[l]} · ${s.r}. sıra</p>
+  <label>Hızlı puan</label>
+  <div class="chips">${[-3,-1,1,3].map(n => `<button data-a="quickP" data-l="${l}" data-t="${esc(s.t)}" data-n="${n}">${n > 0 ? '+' : ''}${n} puan</button>`).join('')}</div>
+  <p class="note">Ekstra/ceza puanı içindir; sadece P değişir.</p>
+  <div class="row2">${f('o','Oynadığı')}${f('p','Puan')}</div>
+  <div class="row2">${f('g','Galibiyet')}${f('b','Beraberlik')}</div>
+  <div class="row2">${f('m','Mağlubiyet')}<div></div></div>
+  <div class="row2">${f('ag','Attığı gol')}${f('yg','Yediği gol')}</div>
+  <p class="note">Averaj (AG − YG) ve sıralama kendiliğinden hesaplanır.</p>
+  <button class="btn full" data-a="saveTeamNums" data-l="${l}" data-t="${esc(s.t)}">Değerleri kaydet</button>
+  <button class="btn ghost full" data-a="close">Vazgeç</button>`);
+}
+
+/* ---------- KADRO ---------- */
+let klg = 'genel', kq = '';
+function vKadro(){
+  const st = D.leagues[klg].standings.map(s => s.t).sort((a,b) => a.localeCompare(b,'tr'));
+  const sc = D.leagues[klg].scorers;
+  const list = kq ? st.filter(t => up(t).includes(up(kq))) : st;
+  return `<div class="seg">${Object.keys(LG).map(l => `<button data-a="klg" data-l="${l}" aria-pressed="${l === klg}">${LG[l]}</button>`).join('')}</div>
+  <div class="sec"><h2>Takımlar ve oyuncular</h2><button class="btn sm" data-a="newTeam">+ Takım</button></div>
+  <input id="kq" type="search" placeholder="Takım ara" value="${esc(kq)}" style="margin-bottom:10px">
+  <div class="card">${list.map(t => { const n = sc.filter(x => x.t === t).length; return `<button class="item" data-a="openTeam" data-t="${esc(t)}"><span class="t">${esc(t)}<small>${n} golcü kayıtlı</small></span><span class="chev">›</span></button>`; }).join('') || '<div class="empty">Takım bulunamadı.</div>'}</div>`;
+}
+function teamDetailSheet(t){
+  const l = klg, sc = D.leagues[l].scorers.filter(x => x.t === t);
+  sheet(`<h3>${esc(t)}</h3><p class="note" style="margin-top:0">${LG[l]}</p>
+  <label>Takım adı</label><input id="tName" value="${esc(t)}">
+  <button class="btn ghost full" data-a="renameTeam" data-t="${esc(t)}">Adı değiştir (her yerde)</button>
+  <label style="margin-top:18px">Oyuncular (gol krallığı)</label>
+  <div class="card">${sc.map(x => `<button class="item" data-a="editPlayer" data-t="${esc(t)}" data-n="${esc(x.n)}"><span class="t">${esc(x.n)}</span><span class="n">${x.g}</span><span class="chev">›</span></button>`).join('') || '<div class="empty">Kayıtlı golcü yok.</div>'}</div>
+  <button class="btn ghost full" data-a="newPlayer" data-t="${esc(t)}">+ Oyuncu ekle</button>
+  <button class="btn danger full" data-a="delTeam" data-t="${esc(t)}">Takımı ligden sil</button>
+  <button class="btn ghost full" data-a="close">Kapat</button>`);
+}
+function playerSheet(t, n){
+  const l = klg, x = n != null ? D.leagues[l].scorers.find(y => y.t === t && y.n === n) : {n: '', t, g: 1};
+  sheet(`<h3>${n != null ? 'Oyuncuyu düzenle' : 'Oyuncu ekle'}</h3>
+  <label>Ad</label><input id="pN" value="${esc(x.n)}" autocapitalize="characters">
+  <label>Takım</label><select id="pT">${D.leagues[l].standings.map(s => s.t).sort((a,b) => a.localeCompare(b,'tr')).map(s => `<option ${s === t ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+  <label>Gol sayısı</label><input id="pG" type="number" inputmode="numeric" min="0" value="${x.g}">
+  <button class="btn full" data-a="savePlayer" data-t="${esc(t)}" data-n="${n != null ? esc(n) : ''}">Kaydet</button>
+  ${n != null ? `<button class="btn danger full" data-a="delPlayer" data-t="${esc(t)}" data-n="${esc(n)}">Oyuncuyu sil</button>` : ''}
+  <button class="btn ghost full" data-a="close">Vazgeç</button>`);
+}
+
+/* ---------- GEÇMİŞ ---------- */
+async function vGecmis(){
+  app.innerHTML = '<div class="sec"><h2>Son değişiklikler</h2></div><div class="card empty">Yükleniyor…</div>';
+  try {
+    const cs = await gh(`/repos/${OWNER}/${REPO}/commits?path=${PATH}&per_page=40`);
+    app.innerHTML = `<div class="sec"><h2>Son değişiklikler</h2></div><div class="card">${cs.map(c => {
+      const t = new Date(c.commit.author.date).toLocaleString('tr-TR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+      return `<div class="item"><span class="t">${esc(c.commit.message.split('\n')[0])}<small>${esc(c.author?.login || c.commit.author.name)} · ${esc(t)}</small></span></div>`; }).join('')}</div>`;
+  } catch (e) { app.innerHTML = `<div class="card empty">Geçmiş yüklenemedi: ${esc(e.message)}</div>`; }
+}
+
+/* ---------- yönlendirme ---------- */
+function render(){
+  if (!D) return;
+  $('#upd').textContent = 'Veri: ' + (D.updated || '');
+  const v = location.hash.slice(1) || 'sonuc';
+  document.querySelectorAll('nav a').forEach(a => a.dataset.t === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if (v === 'gecmis') return vGecmis();
+  app.innerHTML = v === 'fikstur' ? vFikstur() : v === 'puan' ? vPuan() : v === 'kadro' ? vKadro() : vSonuc();
+}
+window.addEventListener('hashchange', render);
+
+/* ---------- eylemler ---------- */
+document.addEventListener('input', e => {
+  if (e.target.id === 'kq') { kq = e.target.value; const p = e.target.selectionStart; render(); const n = $('#kq'); n.focus(); n.setSelectionRange(p, p); }
+});
+document.addEventListener('change', e => {
+  if (['rH','rA'].includes(e.target.id)) { readForm(); resultSheet(); }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, ds = b.dataset;
+  if (a === 'close') return closeSheet();
+  // sonuç formu
+  if (a === 'resultFor') { form = newForm(D.fixtures.find(f => f.id === +ds.id)); return resultSheet(); }
+  if (a === 'newResult') { form = newForm(); return resultSheet(); }
+  if (a === 'editResult') { const m = D.matches.find(x => x.id === +ds.id); form = JSON.parse(JSON.stringify(m)); form.hg = form.hg || []; form.ag = form.ag || []; return resultSheet(); }
+  if (['splus','sminus','gadd','gdel','gplus','gminus'].includes(a)) {
+    readForm();
+    if (a === 'splus') form[ds.s]++; if (a === 'sminus') form[ds.s] = Math.max(0, form[ds.s] - 1);
+    if (a === 'gadd') form[ds.s].push(['', 1]);
+    if (a === 'gdel') form[ds.s].splice(+ds.i, 1);
+    if (a === 'gplus') form[ds.s][+ds.i][1]++;
+    if (a === 'gminus') form[ds.s][+ds.i][1] = Math.max(1, form[ds.s][+ds.i][1] - 1);
+    const y = $('#sheet>div').scrollTop; resultSheet(); $('#sheet>div').scrollTop = y; return;
+  }
+  if (a === 'saveResult') {
+    readForm(); const f = form;
+    if (!f.d || !f.h || !f.a || f.h === f.a) return toast('Tarih ve iki farklı takım seç.', true);
+    f.hg = f.hg.filter(([n]) => n); f.ag = f.ag.filter(([n]) => n);
+    const sh = f.hg.reduce((s, [, c]) => s + c, 0), sa = f.ag.reduce((s, [, c]) => s + c, 0);
+    if ((sh !== f.hs || sa !== f.as) && !confirmBox(`Golcü toplamı skorla tutmuyor (${sh}-${sa} / ${f.hs}-${f.as}). Yine de kaydedilsin mi?`)) return;
+    const base = {id: f.id, fx: f.fx, tablo: f.tablo, d: f.d, s: f.s || undefined, saha: f.saha || undefined, l: null, h: f.h, a: f.a, hs: f.hs, as: f.as, hg: f.hg, ag: f.ag, yt: f.yt};
+    const m = base;
+    const ok = await save(d => {
+      const m = JSON.parse(JSON.stringify(base, (k, v) => v === undefined ? null : v));
+      Object.keys(m).forEach(k => m[k] === null && k !== 'l' && delete m[k]);
+      if (m.id != null) { const old = d.matches.find(x => x.id === m.id); if (!old) return false; applyMatch(d, old, -1); d.matches.splice(d.matches.indexOf(old), 1); }
+      else m.id = nextId(d.matches);
+      m.l = matchLeague(d, m.h, m.a);
+      d.matches.push(m); applyMatch(d, m, +1);
+    }, `${f.id != null ? 'Sonuç düzeltildi' : 'Sonuç'}: ${m.h} ${m.hs}-${m.as} ${m.a} (${m.d})`);
+    if (ok) { closeSheet(); render(); } return;
+  }
+  if (a === 'delResult') {
+    if (!confirmBox('Bu sonuç silinsin mi? Puan durumu ve gol krallığından da geri alınır.')) return;
+    const id = form.id;
+    const ok = await save(d => { const old = d.matches.find(x => x.id === id); if (!old) return false; applyMatch(d, old, -1); d.matches.splice(d.matches.indexOf(old), 1); },
+      `Sonuç silindi: ${form.h} ${form.hs}-${form.as} ${form.a}`);
+    if (ok) { closeSheet(); render(); } return;
+  }
+  // fikstür
+  if (a === 'newFx') return fxSheet();
+  if (a === 'editFx') return fxSheet(D.fixtures.find(f => f.id === +ds.id));
+  if (a === 'saveFx') {
+    const f = {d: fromISO($('#fD').value), s: $('#fS').value, saha: $('#fSaha').value, h: $('#fH').value, a: $('#fA').value};
+    if (!f.d || !f.h || !f.a || f.h === f.a) return toast('Tarih ve iki farklı takım seç.', true);
+    const id = ds.id ? +ds.id : null;
+    const ok = await save(d => { const g = {...f, l: matchLeague(d, f.h, f.a)};
+      if (id) { const x = d.fixtures.find(y => y.id === id); if (!x) return false; Object.assign(x, g); }
+      else d.fixtures.push({id: nextId(d.fixtures), ...g}); },
+      `Fikstür ${id ? 'düzenlendi' : 'eklendi'}: ${f.h} – ${f.a} (${f.d} ${f.s})`);
+    if (ok) { closeSheet(); render(); } return;
+  }
+  if (a === 'delFx') {
+    const f = D.fixtures.find(x => x.id === +ds.id);
+    if (!confirmBox(`${f.h} – ${f.a} fikstürden silinsin mi?`)) return;
+    const ok = await save(d => { const i = d.fixtures.findIndex(x => x.id === f.id); if (i < 0) return false; d.fixtures.splice(i, 1); }, `Fikstürden silindi: ${f.h} – ${f.a} (${f.d})`);
+    if (ok) { closeSheet(); render(); } return;
+  }
+  // puan
+  if (a === 'plg') { plg = ds.l; return render(); }
+  if (a === 'editTeam') return teamSheet(ds.l, +ds.i);
+  if (a === 'quickP') {
+    const n = +ds.n, t = ds.t, l = ds.l;
+    const ok = await save(d => { const s = d.leagues[l].standings.find(x => x.t === t); if (!s) return false; s.p += n; resort(d, l); }, `Puan ${n > 0 ? '+' : ''}${n}: ${t}`);
+    if (ok) { closeSheet(); render(); } return;
+  }
+  if (a === 'saveTeamNums') {
+    const t = ds.t, l = ds.l, v = {}; ['o','g','b','m','ag','yg','p'].forEach(k => v[k] = parseInt($('#t_' + k).value, 10) || 0);
+    const ok = await save(d => { const s = d.leagues[l].standings.find(x => x.t === t); if (!s) return false; Object.assign(s, v); s.av = s.ag - s.yg; resort(d, l); }, `Puan durumu düzeltildi: ${t}`);
+    if (ok) { closeSheet(); render(); } return;
+  }
+  // kadro
+  if (a === 'klg') { klg = ds.l; kq = ''; return render(); }
+  if (a === 'openTeam') return teamDetailSheet(ds.t);
+  if (a === 'newTeam') {
+    sheet(`<h3>Yeni takım</h3><label>Takım adı</label><input id="ntN" autocapitalize="characters">
+      <label>Lig</label><select id="ntL">${Object.keys(LG).map(l => `<option value="${l}" ${l === klg ? 'selected' : ''}>${LG[l]}</option>`).join('')}</select>
+      <button class="btn full" data-a="saveNewTeam">Takımı ekle</button><button class="btn ghost full" data-a="close">Vazgeç</button>`); return;
+  }
+  if (a === 'saveNewTeam') {
+    const t = up($('#ntN').value), l = $('#ntL').value; if (!t) return;
+    if (inLg(D, t, l)) return toast('Bu takım zaten var.', true);
+    const ok = await save(d => { if (inLg(d, t, l)) return false; d.leagues[l].standings.push({r: 0, t, o: 0, g: 0, b: 0, m: 0, ag: 0, yg: 0, p: 0, av: 0, cup: '', stage: ''}); resort(d, l); }, `Takım eklendi: ${t} (${LG[l]})`);
+    if (ok) { closeSheet(); render(); } return;
+  }
+  if (a === 'renameTeam') {
+    const from = ds.t, to = up($('#tName').value); if (!to || to === from) return;
+    if (allTeams(D).some(x => x.t === to)) return toast('Bu adla bir takım zaten var.', true);
+    const ok = await save(d => {
+      Object.values(d.leagues).forEach(L => { L.standings.forEach(s => s.t === from && (s.t = to)); L.scorers.forEach(x => x.t === from && (x.t = to)); });
+      [...d.matches, ...d.fixtures, ...(d.videos || [])].forEach(x => { if (x.h === from) x.h = to; if (x.a === from) x.a = to; });
+    }, `Takım adı değişti: ${from} → ${to}`);
+    if (ok) { closeSheet(); render(); } return;
+  }
+  if (a === 'delTeam') {
+    const t = ds.t, l = klg;
+    if (!confirmBox(`${t} ${LG[l]}'den silinsin mi? Golcüleri ve fikstür maçları da silinir. Oynanmış maç sonuçları kalır.`)) return;
+    const ok = await save(d => { const L = d.leagues[l]; const i = L.standings.findIndex(s => s.t === t); if (i < 0) return false;
+      L.standings.splice(i, 1); L.scorers = L.scorers.filter(x => x.t !== t); d.fixtures = d.fixtures.filter(f => f.h !== t && f.a !== t); resort(d, l); }, `Takım silindi: ${t} (${LG[l]})`);
+    if (ok) { closeSheet(); render(); } return;
+  }
+  if (a === 'editPlayer') return playerSheet(ds.t, ds.n);
+  if (a === 'newPlayer') return playerSheet(ds.t, null);
+  if (a === 'savePlayer') {
+    const l = klg, oldT = ds.t, oldN = ds.n || null, n = up($('#pN').value), t = $('#pT').value, g = Math.max(0, parseInt($('#pG').value, 10) || 0);
+    if (!n) return;
+    const ok = await save(d => { const sc = d.leagues[l].scorers;
+      const dup = sc.find(x => x.n === n && x.t === t && !(x.n === oldN && x.t === oldT));
+      if (oldN) { const x = sc.find(y => y.n === oldN && y.t === oldT); if (!x) return false;
+        if (dup) { dup.g += g; sc.splice(sc.indexOf(x), 1); } else Object.assign(x, {n, t, g}); }
+      else if (dup) dup.g += g; else sc.push({n, t, g});
+      // geçmiş maçlardaki adı da düzelt
+      if (oldN && (oldN !== n || oldT !== t)) d.matches.forEach(m => { for (const [side, team] of [['hg', m.h], ['ag', m.a]]) if (team === oldT && t === oldT) (m[side] || []).forEach(p => { if (p[0] === oldN) p[0] = n; }); });
+      resort(d, l); }, oldN ? `Oyuncu düzenlendi: ${oldN} → ${n} (${t}, ${g} gol)` : `Oyuncu eklendi: ${n} (${t}, ${g} gol)`);
+    if (ok) { teamDetailSheet(oldT); render(); } return;
+  }
+  if (a === 'delPlayer') {
+    const l = klg, t = ds.t, n = ds.n;
+    if (!confirmBox(`${n} (${t}) gol krallığından silinsin mi?`)) return;
+    const ok = await save(d => { const sc = d.leagues[l].scorers; const i = sc.findIndex(x => x.n === n && x.t === t); if (i < 0) return false; sc.splice(i, 1); }, `Oyuncu silindi: ${n} (${t})`);
+    if (ok) { teamDetailSheet(t); render(); } return;
+  }
+});
+function confirmBox(msg){ try { return window.confirm(msg); } catch (_) { return true; } }
+
+start();
+}
+</script>
+</body>
+</html>

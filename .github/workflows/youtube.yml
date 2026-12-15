@@ -20,11 +20,18 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Yayınları oku ve maçlara bağla
-        run: python3 scripts/youtube_sync.py
-      - name: Değişiklik varsa kaydet
+      - name: Yayınları oku, maçlara bağla ve kaydet
         run: |
           git config user.name "Pasliga"
           git config user.email "pasliga@users.noreply.github.com"
-          git add app/data.json app/maclar.json
-          git diff --cached --quiet || (git commit -m "YouTube yayınları güncellendi" && git push)
+          # Konsoldan aynı anda kayıt gelirse en güncel veriyle baştan dene
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/youtube_sync.py
+            git add app/data.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "YouTube yayınları güncellendi"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

@@ -1,5 +1,5 @@
 """Pasliga YouTube kanalındaki yayınları okur, maçlara bağlar.
-GitHub Actions'ta saatte bir çalışır: app/maclar.json'a "yt" ekler, app/data.json'a "videos" listesi yazar."""
+GitHub Actions'ta saatte bir çalışır: app/data.json içindeki maçlara "yt" ekler ve "videos" listesini yazar."""
 import json, re, sys, os, datetime, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 from yt_match import pair
@@ -60,6 +60,7 @@ def dkey(s): g, a, y = map(int, s.split('.')); return datetime.date(y, a, g)
 
 def main(app='app'):
     data = json.load(open(f'{app}/data.json', encoding='utf-8'))
+    old = json.dumps([data.get('videos'), data.get('matches')], sort_keys=True)
     teams = sorted({s['t'] for l in data['leagues'].values() for s in l['standings']})
     now = datetime.datetime.now(TZ)
     seen = {v['id']: v['d'] for v in data.get('videos', [])}   # ilk görüldüğü tarih korunur
@@ -71,8 +72,7 @@ def main(app='app'):
         p = pair(v['title'], teams)
         if p: v['h'], v['a'] = p
         vids.append(v)
-    mp = f'{app}/maclar.json'
-    matches = json.load(open(mp, encoding='utf-8')) if os.path.exists(mp) else []
+    matches = data.get('matches', [])
     used = {m['yt'] for m in matches if m.get('yt')}
     for m in matches:
         if m.get('yt'): continue
@@ -80,12 +80,9 @@ def main(app='app'):
             if v['id'] in used or v['live'] or v['up'] or 'h' not in v: continue
             if {v['h'], v['a']} == {m['h'], m['a']} and abs((dkey(v['d']) - dkey(m['d'])).days) <= 1:
                 m['yt'] = v['id']; used.add(v['id']); break
-    old = json.dumps([data.get('videos'), data.get('matches')], sort_keys=True)
     data['videos'] = [v for v in vids if 'h' in v]
-    data['matches'] = matches
     if json.dumps([data['videos'], data['matches']], sort_keys=True) == old:
         print('değişiklik yok'); return
-    json.dump(matches, open(mp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(data, open(f'{app}/data.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('güncellendi:', len(data['videos']), 'video,', sum(1 for m in matches if m.get('yt')), 'maçta kayıt')
 

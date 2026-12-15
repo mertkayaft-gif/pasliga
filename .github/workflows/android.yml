@@ -3,7 +3,7 @@ name: Android test sürümü
 on:
   push:
     branches: [main]
-    paths-ignore: ['app/data.json', 'app/maclar.json', 'app/fikstur.json']
+    paths-ignore: ['app/data.json', 'admin/**', '*.md']
   workflow_dispatch:
 
 permissions:
