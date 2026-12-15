@@ -1,34 +1,7 @@
 [
  {
-  "id": 1,
-  "d": "21.12.2026",
-  "s": "20:00",
-  "saha": "Vali Aladdin",
-  "l": "gl",
-  "h": "YÜCE ATTALLİA",
-  "a": "KRİSTAL OTEL FC"
- },
- {
-  "id": 2,
-  "d": "21.12.2026",
-  "s": "21:00",
-  "saha": "Vali Aladdin",
-  "l": "genel",
-  "h": "BURUKAN HALI YIKAMA DİNAMO ANTALYA",
-  "a": "BÖRÜ"
- },
- {
-  "id": 3,
-  "d": "21.12.2026",
-  "s": "23:00",
-  "saha": "Vali Aladdin",
-  "l": "genel",
-  "h": "VIZIR VIZIR FC",
-  "a": "KAYHAN REZERVE"
- },
- {
-  "id": 4,
-  "d": "22.12.2026",
+  "id": 101,
+  "d": "15.12.2026",
   "s": "21:00",
   "saha": "Ersin Korkmaz",
   "l": "genel",
@@ -36,8 +9,8 @@
   "a": "AYIKSPOR"
  },
  {
-  "id": 5,
-  "d": "22.12.2026",
+  "id": 102,
+  "d": "15.12.2026",
   "s": "22:00",
   "saha": "Ersin Korkmaz",
   "l": "genel",
@@ -45,8 +18,8 @@
   "a": "KÜME EVLER"
  },
  {
-  "id": 6,
-  "d": "22.12.2026",
+  "id": 103,
+  "d": "15.12.2026",
   "s": "23:00",
   "saha": "Ersin Korkmaz",
   "l": "karma",
@@ -54,17 +27,17 @@
   "a": "ANTALYA CİTY"
  },
  {
-  "id": 7,
-  "d": "23.12.2026",
+  "id": 104,
+  "d": "16.12.2026",
   "s": "20:00",
   "saha": "Vali Aladdin",
   "l": "genel",
-  "h": "VALTOR",
+  "h": "ANTALYA UNITED",
   "a": "WEST EMPİRE REZERV"
  },
  {
-  "id": 8,
-  "d": "23.12.2026",
+  "id": 105,
+  "d": "16.12.2026",
   "s": "23:00",
   "saha": "Vali Aladdin",
   "l": "genel",
@@ -72,8 +45,8 @@
   "a": "ÖMEROĞLU FK"
  },
  {
-  "id": 9,
-  "d": "23.12.2026",
+  "id": 106,
+  "d": "16.12.2026",
   "s": "21:00",
   "saha": "Ersin Korkmaz",
   "l": "genel",
@@ -81,17 +54,17 @@
   "a": "HAZAROĞLU RESTAURANT"
  },
  {
-  "id": 10,
-  "d": "23.12.2026",
+  "id": 107,
+  "d": "16.12.2026",
   "s": "22:00",
   "saha": "Ersin Korkmaz",
   "l": "genel",
   "h": "GEBREM CITY",
-  "a": "BLACKJACK FC"
+  "a": "USTAM İLETİŞİM"
  },
  {
-  "id": 11,
-  "d": "24.12.2026",
+  "id": 108,
+  "d": "17.12.2026",
   "s": "20:00",
   "saha": "Vali Aladdin",
   "l": "karma",
@@ -99,8 +72,8 @@
   "a": "ROBİCLO"
  },
  {
-  "id": 12,
-  "d": "24.12.2026",
+  "id": 109,
+  "d": "17.12.2026",
   "s": "21:00",
   "saha": "Vali Aladdin",
   "l": "genel",
@@ -108,8 +81,8 @@
   "a": "BADIKAN FORZA"
  },
  {
-  "id": 13,
-  "d": "24.12.2026",
+  "id": 110,
+  "d": "17.12.2026",
   "s": "23:00",
   "saha": "Vali Aladdin",
   "l": "genel",
@@ -117,17 +90,17 @@
   "a": "RETRO NARGİLE"
  },
  {
-  "id": 14,
-  "d": "25.12.2026",
+  "id": 111,
+  "d": "18.12.2026",
   "s": "20:00",
   "saha": "Vali Aladdin",
   "l": "karma",
-  "h": "USTAM İLETİŞİM",
+  "h": "BLACK PANTHER U20",
   "a": "MURATPAŞA UNİTED"
  },
  {
-  "id": 15,
-  "d": "25.12.2026",
+  "id": 112,
+  "d": "18.12.2026",
   "s": "21:00",
   "saha": "Ersin Korkmaz",
   "l": "genel",
@@ -135,8 +108,8 @@
   "a": "KEPEZSPOR"
  },
  {
-  "id": 16,
-  "d": "25.12.2026",
+  "id": 113,
+  "d": "18.12.2026",
   "s": "22:00",
   "saha": "Ersin Korkmaz",
   "l": "genel",
@@ -144,8 +117,8 @@
   "a": "ÇOBANOĞLU İNŞAAT"
  },
  {
-  "id": 17,
-  "d": "25.12.2026",
+  "id": 114,
+  "d": "18.12.2026",
   "s": "23:00",
   "saha": "Ersin Korkmaz",
   "l": "genel",
@@ -153,17 +126,17 @@
   "a": "LEON SPOR"
  },
  {
-  "id": 18,
-  "d": "25.12.2026",
+  "id": 115,
+  "d": "18.12.2026",
   "s": "21:00",
   "saha": "Ersin Korkmaz 2. Saha",
   "l": "genel",
-  "h": "ÇİVİ FC",
-  "a": "AVCUOĞLU EMPİRE"
+  "h": "BLACKJACK FC",
+  "a": "REZERVE"
  },
  {
-  "id": 19,
-  "d": "25.12.2026",
+  "id": 116,
+  "d": "18.12.2026",
   "s": "23:00",
   "saha": "Ersin Korkmaz 2. Saha",
   "l": "genel",
@@ -171,8 +144,8 @@
   "a": "GALAXY 07"
  },
  {
-  "id": 20,
-  "d": "26.12.2026",
+  "id": 117,
+  "d": "19.12.2026",
   "s": "20:00",
   "saha": "Vali Aladdin",
   "l": "karma",
@@ -180,8 +153,8 @@
   "a": "ANKA FC"
  },
  {
-  "id": 21,
-  "d": "26.12.2026",
+  "id": 118,
+  "d": "19.12.2026",
   "s": "21:00",
   "saha": "Vali Aladdin",
   "l": "karma",
@@ -189,8 +162,8 @@
   "a": "ANTALYA CİTY"
  },
  {
-  "id": 22,
-  "d": "26.12.2026",
+  "id": 119,
+  "d": "19.12.2026",
   "s": "22:00",
   "saha": "Vali Aladdin",
   "l": "genel",
@@ -198,8 +171,8 @@
   "a": "HİNT DOMUZLARI"
  },
  {
-  "id": 23,
-  "d": "26.12.2026",
+  "id": 120,
+  "d": "19.12.2026",
   "s": "23:00",
   "saha": "Vali Aladdin",
   "l": "genel",
@@ -207,17 +180,17 @@
   "a": "RETRO NARGİLE"
  },
  {
-  "id": 24,
-  "d": "27.12.2026",
+  "id": 121,
+  "d": "20.12.2026",
   "s": "20:00",
   "saha": "Vali Aladdin",
-  "l": "karma",
-  "h": "BLACK PANTHER U20",
+  "l": "gl",
+  "h": "GOLAZO FC",
   "a": "YENİGÜN CİTY"
  },
  {
-  "id": 25,
-  "d": "27.12.2026",
+  "id": 122,
+  "d": "20.12.2026",
   "s": "21:00",
   "saha": "Vali Aladdin",
   "l": "genel",
@@ -225,21 +198,21 @@
   "a": "KRİSTAL OTEL FC"
  },
  {
-  "id": 26,
-  "d": "27.12.2026",
+  "id": 123,
+  "d": "20.12.2026",
   "s": "22:00",
   "saha": "Vali Aladdin",
   "l": "karma",
   "h": "VALENTİNO",
-  "a": "KUZEYYAKA FC"
+  "a": "WEST EMPİRE REZERV"
  },
  {
-  "id": 27,
-  "d": "27.12.2026",
+  "id": 124,
+  "d": "20.12.2026",
   "s": "23:00",
   "saha": "Vali Aladdin",
-  "l": "karma",
-  "h": "BLOOD SUCCERS",
-  "a": "GOLAZO FC"
+  "l": "genel",
+  "h": "AVCUOĞLU EMPİRE",
+  "a": "KUZEYYAKA FC"
  }
 ]
