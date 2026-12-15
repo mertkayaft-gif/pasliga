@@ -47,12 +47,14 @@ def video(lv, now):
     blob = ' '.join(texts)
     live = 'LIVE' in styles or 'watching' in blob or 'izliyor' in blob
     up = 'UPCOMING' in styles or 'Scheduled' in blob or 'Planlan' in blob or 'yayınlanacak' in blob
-    d = now
+    d = None
+    m = re.search(r'(\d+)\s*(mo|y|w|d|h|m|s)\s+ago', blob)
+    if m: d = now - datetime.timedelta(days=int(m.group(1)) * {'s': 1/86400, 'm': 1/1440, 'h': 1/24, 'd': 1, 'w': 7, 'mo': 30, 'y': 365}[m.group(2)])
     m = re.search(r'(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago', blob)
     if m: d = now - datetime.timedelta(days=int(m.group(1)) * UNIT[m.group(2)])
     m = re.search(r'(\d+)\s+(sn|saniye|dk|dakika|sa|saat|gün|hafta|ay|yıl)\.?\s+önce', blob)
     if m: d = now - datetime.timedelta(days=int(m.group(1)) * UNIT_TR[m.group(2)])
-    return {'id': lv['contentId'], 'title': title, 'live': live, 'up': up, 'd': d.strftime('%d.%m.%Y')}
+    return {'id': lv['contentId'], 'title': title, 'live': live, 'up': up, 'd': d.strftime('%d.%m.%Y') if d else None}
 
 def dkey(s): g, a, y = map(int, s.split('.')); return datetime.date(y, a, g)
 
@@ -65,7 +67,7 @@ def main(app='app'):
     for i, lv in enumerate(lockups(fetch())):
         v = video(lv, now)
         if i < 2: print('örnek:', v['title'][:60], '|', ' / '.join(strings(lv.get('metadata', {}), 'content'))[:160])
-        if v['id'] in seen: v['d'] = seen[v['id']]
+        if not v['d']: v['d'] = seen.get(v['id']) or now.strftime('%d.%m.%Y')
         p = pair(v['title'], teams)
         if p: v['h'], v['a'] = p
         vids.append(v)
