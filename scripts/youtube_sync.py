@@ -60,9 +60,12 @@ def main(app='app'):
     data = json.load(open(f'{app}/data.json', encoding='utf-8'))
     teams = sorted({s['t'] for l in data['leagues'].values() for s in l['standings']})
     now = datetime.datetime.now(TZ)
+    seen = {v['id']: v['d'] for v in data.get('videos', [])}   # ilk görüldüğü tarih korunur
     vids = []
-    for lv in lockups(fetch()):
+    for i, lv in enumerate(lockups(fetch())):
         v = video(lv, now)
+        if i < 2: print('örnek:', v['title'][:60], '|', ' / '.join(strings(lv.get('metadata', {}), 'content'))[:160])
+        if v['id'] in seen: v['d'] = seen[v['id']]
         p = pair(v['title'], teams)
         if p: v['h'], v['a'] = p
         vids.append(v)
