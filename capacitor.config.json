@@ -2,5 +2,13 @@
   "appId": "com.pasliga.antalya",
   "appName": "Pasliga Antalya",
   "webDir": "app",
-  "backgroundColor": "#eef8ea"
+  "backgroundColor": "#eef8ea",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": false
+    }
+  },
+  "android": {
+    "allowMixedContent": false
+  }
 }

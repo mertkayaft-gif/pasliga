@@ -58,6 +58,9 @@ if matches_p and os.path.exists(matches_p):
     data['matches'] = json.load(open(matches_p, encoding='utf-8'))
 if fixtures_p and os.path.exists(fixtures_p):
     data['fixtures'] = json.load(open(fixtures_p, encoding='utf-8'))
+if os.path.exists(out):
+    try: data['videos'] = json.load(open(out, encoding='utf-8')).get('videos', [])
+    except Exception: pass
 json.dump(data, open(out,'w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
 print('ok', {k:(len(v['standings']),len(v['scorers'])) for k,v in data['leagues'].items()}, 'maç:', len(data['matches']))
 if unmatched: print('EŞLEŞMEYEN TAKIMLAR:', unmatched)

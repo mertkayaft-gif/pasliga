@@ -138,6 +138,22 @@ tr.cut td{border-bottom:3px solid var(--dk)}
 </style>
 
 <style>
+/* yayınlar */
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:46px;border-radius:12px;background:#e62117;color:#fff;font-weight:700;text-decoration:none}
+.ytbtn svg{width:22px;height:22px}
+.live{display:inline-flex;align-items:center;gap:6px;background:#e62117;color:#fff;font:800 11px Inter,sans-serif;letter-spacing:.4px;padding:4px 9px;border-radius:999px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.livecard{display:block;width:100%;text-align:left;border:0;background:linear-gradient(160deg,#2a0503,#5c0a05);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer}
+.livecard b{display:block;font-family:Montserrat;font-weight:800;font-size:16px;margin-top:8px;line-height:1.25}
+.livecard small{display:block;opacity:.8;margin-top:4px;font-size:12.5px}
+.match .time.on{background:#e62117;color:#fff;border-color:#e62117}
+.rec{display:block;font:700 10px Inter,sans-serif;color:#ffd7d4;margin-top:3px;text-align:center}
+.chlink{display:block;text-align:center;margin:18px 0 4px;color:var(--mut);font-size:13.5px}
+.chlink a{color:var(--gr);font-weight:700}
+
 /* takım / oyuncu / maç */
 .hero{background:var(--card);border-radius:18px;padding:18px 16px;margin-bottom:12px;box-shadow:0 6px 20px -12px rgba(11,92,2,.35)}
 .hero h2{font-size:23px;color:var(--ink)}
@@ -262,14 +278,14 @@ function vGol(){
 function matchRow(m){
   const w = m.hs > m.as ? 'h' : m.hs < m.as ? 'a' : '';
   return `<button class="match" data-go="mac-${m.id}"><span class="h${w==='h'?' win':''}">${esc(m.h)}</span>
-    <span class="sc">${m.hs} - ${m.as}</span><span class="a${w==='a'?' win':''}">${esc(m.a)}</span></button>`;
+    <span class="sc">${m.hs} - ${m.as}${recFor(m) ? '<small class="rec">▶ KAYIT</small>' : ''}</span><span class="a${w==='a'?' win':''}">${esc(m.a)}</span></button>`;
 }
 function byDay(list){
   const days = {};
   list.forEach(m => (days[m.d] = days[m.d] || []).push(m));
   const k = d => d.split('.').reverse().join('');
   return Object.keys(days).sort((a, b) => k(b).localeCompare(k(a)))
-    .map(d => `<div class="mday">${esc(d)}</div><div class="card">${days[d].map(matchRow).join('')}</div>`).join('');
+    .map(d => `<div class="mday">${esc(dayName(d))}</div><div class="card">${days[d].map(matchRow).join('')}</div>`).join('');
 }
 const toDate = d => { const [g, a, y] = d.split('.').map(Number); return new Date(y, a - 1, g); };
 const dayKey = d => d.split('.').reverse().join('');
@@ -288,7 +304,81 @@ function tLink(t, cls){
   const i = l ? D.leagues[l].standings.findIndex(s => s.t === t) : -1;
   return i >= 0 ? `<a class="${cls}" href="#takim-${l}-${i}" style="color:inherit">${esc(t)}</a>` : `<span class="${cls}">${esc(t)}</span>`;
 }
+/* ---------- YouTube ---------- */
+const CHANNEL = 'https://www.youtube.com/@PasligAntalya';
+const YT_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>';
+let LIVE = [];
+const nrm = s => String(s).toLocaleUpperCase('tr').replace(/İ/g,'I').replace(/Ş/g,'S').replace(/Ğ/g,'G').replace(/Ü/g,'U').replace(/Ö/g,'O').replace(/Ç/g,'C').replace(/[^A-Z0-9]+/g,' ').trim();
+const SUF = ['FC','FK','SPOR','SK'];
+const ALIAS = {'KRISTAL GUCU':'KRİSTAL OTEL FC','KAYHAN REKLAM REZERVE':'KAYHAN REZERVE','KAYHAN REZERV':'KAYHAN REZERVE'};
+const coreT = s => { const t = nrm(s).split(' '); while (t.length > 1 && SUF.includes(t.at(-1))) t.pop(); return t; };
+function ratio(a, b){
+  if (!a || !b) return 0; const m = a.length, n = b.length, d = Array(n+1).fill(0);
+  for (let i = 1; i <= m; i++){ let p = 0; for (let j = 1; j <= n; j++){ const t = d[j]; d[j] = a[i-1] === b[j-1] ? p + 1 : Math.max(d[j], d[j-1]); p = t; } }
+  return 2 * d[n] / (m + n);
+}
+function tScore(a, t){
+  if (nrm(a).replace(/ /g,'') === nrm(t).replace(/ /g,'')) return 250;
+  const ta = coreT(a), tt = coreT(t), ca = ta.join(''), ct = tt.join('');
+  if (ca === ct) return 200;
+  let s = ratio(ca, ct) * 100;
+  if (ta[0] && ta[0] === tt[0] && ta[0].length >= 3) s += 30;
+  if (ca.length >= 4 && (ct.startsWith(ca) || ca.startsWith(ct))) s += 20;
+  return s;
+}
+function tFind(a){
+  if (ALIAS[nrm(a)]) return ALIAS[nrm(a)];
+  const all = [...new Set(Object.values(D.leagues).flatMap(l => l.standings.map(s => s.t)))];
+  const sc = all.map(t => [tScore(a, t), t]).sort((x, y) => y[0] - x[0]);
+  if (!sc.length || sc[0][0] < 70) return null;
+  if (sc.length > 1 && sc[0][0] - sc[1][0] < 4 && sc[0][0] < 250) return null;
+  return sc[0][1];
+}
+function tPair(title){
+  const t = nrm(title).replace(/^PASLIGA\s*ANTALYA\s*/, '').replace(/^20\d\d\s*20\d\d\s*/, '');
+  const p = t.split(/\s+VS\s+/); if (p.length !== 2) return null;
+  const h = tFind(p[0]), a = tFind(p[1]); return h && a && h !== a ? [h, a] : null;
+}
+const same = (x, y) => (x.h === y.h && x.a === y.a) || (x.h === y.a && x.a === y.h);
+const liveFor = f => LIVE.find(v => v.h && same(v, f));
+const daysApart = (a, b) => Math.abs(toDate(a) - toDate(b)) / 864e5;
+function recFor(m){
+  if (m.yt) return m.yt;
+  const v = (D.videos || []).find(v => !v.live && !v.up && v.h && same(v, m) && daysApart(v.d, m.d) <= 1);
+  return v ? v.id : null;
+}
+function player(id, live){
+  return `<div class="vid"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?playsinline=1&rel=0${live ? '&autoplay=1' : ''}" title="YouTube" referrerpolicy="strict-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <a class="ytbtn" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}">${YT_ICON} YouTube'da aç</a>`;
+}
+async function pollLive(){
+  const http = window.Capacitor?.Plugins?.CapacitorHttp;
+  if (!http || !D) return;
+  try {
+    const r = await http.get({url: CHANNEL + '/streams', headers: {'Accept-Language': 'tr-TR,tr;q=0.9'}});
+    const html = typeof r.data === 'string' ? r.data : '';
+    const m = html.match(/var ytInitialData = (\{.*?\});<\/script>/s); if (!m) return;
+    const found = [];
+    (function w(o){ if (!o || typeof o !== 'object') return;
+      const lv = o.lockupViewModel;
+      if (lv && lv.contentId) {
+        const st = JSON.stringify(lv.contentImage || {}), md = JSON.stringify(lv.metadata || {});
+        if (/BADGE_STYLE_LIVE|"LIVE"/.test(st) || /izliyor|watching/.test(md)) {
+          const title = lv.metadata?.lockupMetadataViewModel?.title?.content || '';
+          const p = tPair(title);
+          found.push({id: lv.contentId, title, live: true, h: p?.[0], a: p?.[1]});
+        }
+      }
+      for (const k in o) w(o[k]); })(JSON.parse(m[1]));
+    const changed = JSON.stringify(found) !== JSON.stringify(LIVE);
+    LIVE = found; if (changed) render();
+  } catch (_) {}
+}
+
 function fixRow(f){
+  const lv = liveFor(f);
+  if (lv) return `<button class="match" data-go="canli-${esc(lv.id)}"><span class="h">${esc(f.h)}</span>
+    <span class="time on">CANLI<small style="color:#fff">İzle</small></span><span class="a">${esc(f.a)}</span></button>`;
   return `<div class="match" style="cursor:default">${tLink(f.h, 'h')}
     <span class="time">${esc(f.s || '—')}${f.saha ? `<small>${esc(f.saha)}</small>` : ''}</span>${tLink(f.a, 'a')}</div>`;
 }
@@ -305,16 +395,21 @@ function fixDays(list, weeks){
   });
   flush(); return out;
 }
+function liveCards(){
+  return LIVE.map(v => `<button class="livecard" data-go="canli-${esc(v.id)}"><span class="live">CANLI</span>
+    <b>${v.h ? esc(v.h) + ' – ' + esc(v.a) : esc(v.title)}</b><small>Şimdi izlemek için dokun</small></button>`).join('');
+}
 function vFikstur(){
   const fx = upcoming();
-  return `<div class="sec-t"><h2>Fikstür</h2><span>${fx.length} maç</span></div>
+  return `${liveCards()}<div class="sec-t"><h2>Fikstür</h2><span>${fx.length} maç</span></div>
     ${fx.length ? fixDays(fx, true) : `<div class="card empty"><b>Fikstür henüz eklenmedi</b>Önümüzdeki haftanın maçları açıklanınca gün ve saatleriyle burada görünecek.</div>`}`;
 }
 
 function vMaclar(){
   const ms = D.matches.filter(showIn);
-  return `<div class="sec-t"><h2>Sonuçlar</h2><span>${ms.length} maç</span></div>
-    ${ms.length ? byDay(ms) : `<div class="card empty"><b>Henüz maç kaydı yok</b>Maç sonuçları 15 Aralık 2026'dan itibaren buraya ekleniyor. Her gün işlenen maçlar tarih sırasıyla burada görünecek.</div>`}`;
+  return `${liveCards()}<div class="sec-t"><h2>Sonuçlar</h2><span>${ms.length} maç</span></div>
+    ${ms.length ? byDay(ms) : `<div class="card empty"><b>Henüz maç kaydı yok</b>Maç sonuçları 15 Aralık 2026'dan itibaren buraya ekleniyor. Her gün işlenen maçlar tarih sırasıyla burada görünecek.</div>`}
+    <div class="chlink">Bütün maç yayınları: <a href="${CHANNEL}/streams">YouTube kanalı</a></div>`;
 }
 
 function vTakimlar(){
@@ -368,6 +463,16 @@ function vOyuncu(i){
   <div class="blk"><h3>Gol attığı maçlar</h3>${ms.length ? byDay(ms) : '<div class="card empty">15 Aralık 2026\'dan itibaren gol attığı maçlar burada listelenecek.</div>'}</div>`;
 }
 
+function vCanli(id){
+  const v = LIVE.find(x => x.id === id) || (D.videos || []).find(x => x.id === id) || {id, title: ''};
+  const f = v.h ? (D.fixtures || []).find(x => same(x, v) && !played(x)) : null;
+  return `<div class="hero" style="text-align:center">
+    <span class="live">CANLI YAYIN</span>
+    ${v.h ? `<div class="match" style="border:0;cursor:default;margin-top:6px">${tLink(v.h, 'h')}<span class="sc">VS</span>${tLink(v.a, 'a')}</div>` : `<div class="sub" style="justify-content:center">${esc(v.title)}</div>`}
+    ${f ? `<div class="sub" style="justify-content:center">${esc(dayName(f.d))} · ${esc(f.s || '')}${f.saha ? ' · ' + esc(f.saha) : ''}</div>` : ''}
+  </div>${player(v.id, true)}`;
+}
+
 function vMac(id){
   const m = D.matches.find(x => String(x.id) === id);
   if (!m) return vMaclar();
@@ -376,6 +481,7 @@ function vMac(id){
     <div class="sub" style="justify-content:center">${esc(dayName(m.d))}${m.s ? ' · ' + esc(m.s) : ''}${m.saha ? ' · ' + esc(m.saha) : ''}</div>
     <div class="match" style="border:0;cursor:default;margin-top:8px">${tLink(m.h, 'h')}<span class="sc" style="font-size:26px">${m.hs} - ${m.as}</span>${tLink(m.a, 'a')}</div>
   </div>
+  ${recFor(m) ? `<div class="blk"><h3>Maç kaydı</h3>${player(recFor(m))}</div>` : ''}
   <div class="blk"><h3>Golcüler</h3><div class="card scorers"><ul>${li(m.hg)}</ul><ul>${li(m.ag)}</ul></div></div>`;
 }
 
@@ -385,13 +491,13 @@ function render(){
   const h = location.hash.slice(1) || 'puan';
   const [view, l, id] = h.split('-');
   if ((view === 'takim' || view === 'oyuncu') && D.leagues[l] && l !== lg) setLeague(l);
-  const sub = ['takim','oyuncu','mac'].includes(view);
+  const sub = ['takim','oyuncu','mac','canli'].includes(view);
   document.body.classList.toggle('sub', sub);
-  const tab = sub ? (view === 'oyuncu' ? 'gol' : view === 'mac' ? 'maclar' : store.get('pl-tab') || 'puan') : view;
+  const tab = sub ? (view === 'oyuncu' ? 'gol' : view === 'mac' ? 'maclar' : view === 'canli' ? 'fikstur' : store.get('pl-tab') || 'puan') : view;
   if (!sub) store.set('pl-tab', view);
   document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   app.innerHTML = view === 'gol' ? vGol() : view === 'fikstur' ? vFikstur() : view === 'maclar' ? vMaclar() : view === 'takimlar' ? vTakimlar()
-    : view === 'takim' ? vTakim(+id) : view === 'oyuncu' ? vOyuncu(+id) : view === 'mac' ? vMac(l) : vPuan();
+    : view === 'takim' ? vTakim(+id) : view === 'oyuncu' ? vOyuncu(+id) : view === 'mac' ? vMac(l) : view === 'canli' ? vCanli(h.slice(6)) : vPuan();
   if (sub) window.scrollTo(0, 0);
 }
 
@@ -429,7 +535,9 @@ async function load(){
   }
   if (!D) app.innerHTML = '<div class="card empty"><b>Veri yüklenemedi</b>İnternet bağlantını kontrol edip uygulamayı yeniden aç.</div>';
 }
-load();
+load().then(pollLive);
+setInterval(pollLive, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { load(); pollLive(); } });
 }
 </script>
 </body>
