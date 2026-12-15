@@ -6,15 +6,18 @@ on:
     paths-ignore: ['app/data.json']
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -28,7 +31,13 @@ jobs:
       - name: APK derle
         working-directory: android
         run: ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: APK'yı indirme linkine koy
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk pasliga.apk
+      - uses: softprops/action-gh-release@v2
         with:
-          name: pasliga-test-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: test-surumu
+          name: Pasliga test sürümü
+          body: Telefona kurmak için aşağıdaki pasliga.apk dosyasını indir.
+          files: pasliga.apk
+          prerelease: true
+          make_latest: true
