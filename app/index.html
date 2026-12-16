@@ -351,28 +351,47 @@ function player(id, live){
   return `<div class="vid"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?playsinline=1&rel=0${live ? '&autoplay=1' : ''}" title="YouTube" referrerpolicy="strict-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <a class="ytbtn" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}">${YT_ICON} YouTube'da aç</a>`;
 }
+const YT_HDR = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+  'Accept-Language': 'tr-TR,tr;q=0.9,en;q=0.8', 'Cookie': 'CONSENT=YES+1; SOCS=CAI'};
+function ytData(html){
+  let m = html.match(/var ytInitialData = (\{.*?\});<\/script>/s);
+  if (m) return JSON.parse(m[1]);
+  m = html.match(/var ytInitialData = '(.*?)';/s);   /* mobil sayfa: kaçışlı metin */
+  if (m) return JSON.parse(m[1].replace(/\\x([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\(['"\\/])/g, (x, c) => c === '"' ? x : c));
+  return null;
+}
+async function ytGet(path){
+  const r = await window.Capacitor.Plugins.CapacitorHttp.get({url: CHANNEL + path, headers: YT_HDR, responseType: 'text'});
+  return typeof r.data === 'string' ? r.data : '';
+}
 async function pollLive(){
-  const http = window.Capacitor?.Plugins?.CapacitorHttp;
-  if (!http || !D) return;
+  if (!window.Capacitor?.Plugins?.CapacitorHttp || !D) return;
+  const found = [];
+  const add = (id, title) => { if (id && !found.some(v => v.id === id)) { const p = tPair(title); found.push({id, title, live: true, h: p?.[0], a: p?.[1]}); } };
   try {
-    const r = await http.get({url: CHANNEL + '/streams', headers: {'Accept-Language': 'tr-TR,tr;q=0.9'}});
-    const html = typeof r.data === 'string' ? r.data : '';
-    const m = html.match(/var ytInitialData = (\{.*?\});<\/script>/s); if (!m) return;
-    const found = [];
+    const data = ytData(await ytGet('/streams'));
     (function w(o){ if (!o || typeof o !== 'object') return;
       const lv = o.lockupViewModel;
       if (lv && lv.contentId) {
         const st = JSON.stringify(lv.contentImage || {}), md = JSON.stringify(lv.metadata || {});
-        if (/BADGE_STYLE_LIVE|"LIVE"/.test(st) || /izliyor|watching/.test(md)) {
-          const title = lv.metadata?.lockupMetadataViewModel?.title?.content || '';
-          const p = tPair(title);
-          found.push({id: lv.contentId, title, live: true, h: p?.[0], a: p?.[1]});
-        }
+        if (/BADGE_STYLE_LIVE|"(LIVE|CANLI)"/.test(st) || /izliyor|watching/.test(md))
+          add(lv.contentId, lv.metadata?.lockupMetadataViewModel?.title?.content || '');
       }
-      for (const k in o) w(o[k]); })(JSON.parse(m[1]));
-    const changed = JSON.stringify(found) !== JSON.stringify(LIVE);
-    LIVE = found; if (changed) render();
+      const vr = o.videoRenderer || o.gridVideoRenderer || o.compactVideoRenderer;
+      if (vr && vr.videoId && /BADGE_STYLE_LIVE|"style":"LIVE"/.test(JSON.stringify(vr.thumbnailOverlays || vr.badges || [])))
+        add(vr.videoId, vr.title?.runs?.map(r => r.text).join('') || vr.title?.simpleText || '');
+      for (const k in o) w(o[k]); })(data);
   } catch (_) {}
+  if (!found.length) try {   /* yedek: kanalın /live adresi yayın varsa o videoya gider */
+    const h = await ytGet('/live');
+    if (/"isLiveNow":true/.test(h) || /"isLive":true/.test(h)) {
+      const id = (h.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})/) || h.match(/"videoId":"([\w-]{11})"/) || [])[1];
+      const t = (h.match(/<meta name="title" content="([^"]*)"/) || h.match(/"title":"([^"]*)"/) || [])[1] || '';
+      add(id, t.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"'));
+    }
+  } catch (_) {}
+  const changed = JSON.stringify(found) !== JSON.stringify(LIVE);
+  LIVE = found; if (changed) render();
 }
 
 function fixRow(f){

@@ -27,6 +27,6 @@ Yanıtlar Türkçe. Kullanıcı: Pasliga Antalya halı saha ligi yöneticisi.
 ## Açık işler (15.12.2026)
 - 18.12 Cuma 21:00 "Blackjack – REZERVE": hangi rezerve takım olduğu soruldu.
 - 14.12 Vızır Vızır – Kayhan Rezerve golcüleri (Şükrü, Hasan, Ömür) gol listesinde Kayhan Reklam'da kayıtlı; doğrulanacak.
-- Canlı yayın algılaması gerçek bir yayında henüz test edilmedi.
+- Canlı yayın algılaması: 15.12 akşamı gerçek yayında çalışmadı (telefon isteği mobil YouTube sayfası alıyordu). 16.12'de masaüstü User-Agent + mobil sayfa çözümü + /live yedeği eklendi; bir sonraki yayında doğrulanacak.
 - Play Store: kullanıcı GitHub'a 4 gizli değeri ekleyecek, Play Console hesabı açacak, 12+ test kullanıcısıyla 14 gün kapalı test.
 - iPhone sürümü: Apple Developer hesabı (99 $/yıl) sonrası, aynı koddan Capacitor iOS + TestFlight.
