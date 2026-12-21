@@ -164,7 +164,7 @@ function resort(d, l){
   st.forEach((s, i) => s._i = i);
   st.sort((a, b) => b.p - a.p || b.av - a.av || b.ag - a.ag || a._i - b._i);
   st.forEach((s, i) => { delete s._i; s.r = i + 1;
-    if (l === 'genel') { s.cup = i < 12 ? 'ALTIN' : i < 24 ? 'GÜMÜŞ' : ''; s.stage = i < 24 ? STAGES[i % 12] : ''; } });
+    if (l === 'genel') { s.cup = i < 12 ? 'ALTIN' : i < 24 ? 'GÜMÜŞ' : 'BRONZ'; s.stage = i < 24 ? STAGES[i % 12] : ''; } });
   d.leagues[l].scorers.forEach((x, i) => x._i = i);
   d.leagues[l].scorers.sort((a, b) => b.g - a.g || a._i - b._i).forEach(x => delete x._i);
 }

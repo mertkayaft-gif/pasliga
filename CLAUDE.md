@@ -18,7 +18,7 @@ Yanıtlar Türkçe. Kullanıcı: Pasliga Antalya halı saha ligi yöneticisi.
 ## Kurallar
 - Takım adları her yerde PUAN TABLOSUNDAKİ yazımla. Bilinen eşleşmeler: Kristal Gücü/Kristal Hotel → KRİSTAL OTEL FC; Burukhan → BURUKAN HALI YIKAMA DİNAMO ANTALYA; Avcu Empire → AVCUOĞLU EMPİRE; Kayhan Reklam Rezerve → KAYHAN REZERVE; Yüce Attelia → YÜCE ATTALLİA; La Golazo → GOLAZO FC; Waltor → VALTOR; Gebremspor → GEBREM CITY; Piranalar → PİRANA FC. Emin olunmayan adı kullanıcıya sor.
 - Ligler arası (karma) maç: her takımın sonucu kendi liginin tablosuna; maç iki ligin sekmesinde de görünür.
-- Sıralama: Puan ↓, Averaj ↓, Attığı gol ↓, eşitlikte önceki sıra. Ana ligde 1-12 ALTIN, 13-24 GÜMÜŞ; aşamalar ikişer: YARI FİNAL, ÇEYREK FİNAL, 1.TUR … 4.TUR. Ekstra puan sadece P'ye eklenir.
+- Sıralama: Puan ↓, Averaj ↓, Attığı gol ↓, eşitlikte önceki sıra. Ana ligde 1-12 ALTIN, 13-24 GÜMÜŞ, 25 ve sonrası BRONZ (aşamasız); Altın ve Gümüşte aşamalar ikişer: YARI FİNAL, ÇEYREK FİNAL, 1.TUR … 4.TUR. Ekstra puan sadece P'ye eklenir.
 - YouTube kanalı: https://www.youtube.com/@PasligAntalya (UC7ARN4XIPTOjmKv4YlAICRA). Başlık düzeni: "PASLİGA ANTALYA TAKIM VS TAKIM".
 - Push etmeden önce `git pull --rebase` (YouTube iş akışı saatte bir commit atıyor).
 - Tasarım: koyu yeşil #0b5c02, yeşil #12a806, açık yeşil #7fe06a, zemin #eef8ea; Montserrat 800/900 + Inter. Değişiklikten sonra 360px genişlikte ekran görüntüsüyle kontrol et.

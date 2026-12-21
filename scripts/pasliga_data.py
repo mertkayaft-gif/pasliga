@@ -31,7 +31,7 @@ def resort(d, l):
     for i, s in enumerate(st):
         s['r'] = i + 1
         if l == 'genel':
-            s['cup'] = 'ALTIN' if i < 12 else 'GÜMÜŞ' if i < 24 else ''
+            s['cup'] = 'ALTIN' if i < 12 else 'GÜMÜŞ' if i < 24 else 'BRONZ'
             s['stage'] = STAGES[i % 12] if i < 24 else ''
     sc = d['leagues'][l]['scorers']
     sc[:] = [x for _, x in sorted(enumerate(sc), key=lambda y: (-y[1]['g'], y[0]))]
@@ -99,7 +99,7 @@ def export_excel(d, folder):
     for l, fname in (('genel', 'genel_puan_durumu.xlsx'), ('gl', 'gençlik_ligi_puan_durumu.xlsx')):
         L = d['leagues'][l]
         rows = [[s['r'], s['t'], s['o'], s['g'], s['b'], s['m'], s['ag'], s['yg'], s['p'], s['av']] +
-                ([f"{s['cup']} - {s['stage']}" if s['cup'] else None] if l == 'genel' else []) for s in L['standings']]
+                ([(f"{s['cup']} - {s['stage']}" if s['stage'] else s['cup']) if s['cup'] else None] if l == 'genel' else []) for s in L['standings']]
         wb, ws = fill(os.path.join(folder, fname), L['title'], hdr + ([None] if l == 'genel' else []), rows, 'Puan Durumu')
         if l == 'genel':
             ws.column_dimensions['K'].width = 24

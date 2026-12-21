@@ -78,6 +78,7 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 20px}
 .stg{align-self:flex-start;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px}
 .stg.ALTIN{background:linear-gradient(135deg,#f7dc6f,#c99a1b);color:#4a3500}
 .stg.GÜMÜŞ{background:linear-gradient(135deg,#eef1f4,#9aa6b2);color:#2d3640}
+.stg.BRONZ{background:linear-gradient(135deg,#f0c39a,#b0703c);color:#3f2208}
 .nums{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .nums i{font-style:normal;font-weight:600;font-size:11px;color:var(--mut);margin-right:3px}
 .pt{font-family:Montserrat;font-weight:900;font-size:24px;color:var(--dk);text-align:center;min-width:48px;line-height:1;background:color-mix(in srgb,var(--lt) 25%,transparent);border-radius:12px;padding:8px 4px 6px}
@@ -89,6 +90,7 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 20px}
 .grp::before{content:"";width:14px;height:14px;border-radius:50%}
 .grp.ALTIN{color:#9a7310}.grp.ALTIN::before{background:linear-gradient(135deg,#f7dc6f,#c99a1b)}
 .grp.GÜMÜŞ{color:#66727e}.grp.GÜMÜŞ::before{background:linear-gradient(135deg,#eef1f4,#9aa6b2)}
+.grp.BRONZ{color:#8a5426}.grp.BRONZ::before{background:linear-gradient(135deg,#f0c39a,#b0703c)}
 .grp.none{color:var(--mut)}.grp.none::before{background:var(--line)}
 
 table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -110,6 +112,7 @@ tr.cut td{border-bottom:3px solid var(--dk)}
 .chip{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.2px;vertical-align:1px}
 .chip.ALTIN{background:linear-gradient(135deg,#f7dc6f,#c99a1b);color:#4a3500}
 .chip.GÜMÜŞ{background:linear-gradient(135deg,#eef1f4,#9aa6b2);color:#2d3640}
+.chip.BRONZ{background:linear-gradient(135deg,#f0c39a,#b0703c);color:#3f2208}
 .legend{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;font-size:12px;color:var(--mut);align-items:center}
 .cols-note{font-size:11.5px;color:var(--mut);padding:10px 12px 12px}
 </style>
@@ -228,7 +231,7 @@ const L = () => D.leagues[lg];
 const teamIdx = t => L().standings.findIndex(s => s.t === t);
 const matchesOf = t => D.matches.filter(m => showIn(m) && (m.h === t || m.a === t));
 const avg = v => v > 0 ? `<span class="pos">+${v}</span>` : v < 0 ? `<span class="neg">${v}</span>` : '<span class="zero">0</span>';
-const chip = s => s.cup ? `<span class="chip ${esc(s.cup)}">${esc(s.cup)} · ${esc(s.stage)}</span>` : '';
+const chip = s => s.cup ? `<span class="chip ${esc(s.cup)}">${esc(s.cup)}${s.stage ? ' · ' + esc(s.stage) : ''}</span>` : '';
 const result = (m, t) => { const my = m.h === t ? m.hs : m.as, ot = m.h === t ? m.as : m.hs; return my > ot ? 'W' : my < ot ? 'L' : 'D'; };
 const RES = {W:'G', D:'B', L:'M'};
 
@@ -250,7 +253,7 @@ function vPuan(){
   const st = L().standings;
   const groups = [];
   st.forEach((s, i) => {
-    const g = s.cup === 'ALTIN' ? 'ALTIN KUPA · 1-12' : s.cup === 'GÜMÜŞ' ? 'GÜMÜŞ KUPA · 13-24' : st.some(x => x.cup) ? 'DİĞER TAKIMLAR' : '';
+    const g = s.cup === 'ALTIN' ? 'ALTIN KUPA · 1-12' : s.cup === 'GÜMÜŞ' ? 'GÜMÜŞ KUPA · 13-24' : s.cup === 'BRONZ' ? 'BRONZ KUPA · 25+' : st.some(x => x.cup) ? 'DİĞER TAKIMLAR' : '';
     if (!groups.length || groups.at(-1).name !== g) groups.push({name: g, cup: s.cup, rows: []});
     groups.at(-1).rows.push(teamCard(s, i));
   });
